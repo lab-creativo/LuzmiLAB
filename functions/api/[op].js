@@ -43,7 +43,24 @@ export async function onRequest({ request, env, params }) {
       },
       body: JSON.stringify({ action, payload, token }),
     });
-    if (!r.ok) throw Error();
+   if (!r.ok) {
+  let codigo = "";
+
+  try {
+    const detalle = await r.json();
+
+    if (/^(PGRST[0-9]{3}|[0-9A-Z]{5})$/.test(
+      String(detalle.code)
+    )) {
+      codigo = " - " + detalle.code;
+    }
+  } catch {}
+
+  throw res(
+    "Error Supabase: HTTP " + r.status + codigo,
+    400
+  );
+}
     const out = await r.json();
     if (out.error)
       throw res(
