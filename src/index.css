@@ -1,0 +1,119 @@
+@font-face {
+  font-family: "Inter Variable";
+  src: url("../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 text-sm tabular-nums antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold tracking-tight;
+  }
+  h2 {
+    @apply text-lg;
+  }
+  input,
+  textarea,
+  select {
+    @apply min-w-0 w-full bg-white border border-slate-200 rounded-lg px-3 min-h-11 text-sm font-normal shadow-sm outline-none focus:ring-2 focus:ring-teal-700;
+  }
+  textarea {
+    @apply py-2;
+  }
+  label {
+    @apply grid gap-1.5 min-w-0 font-medium text-sm;
+  }
+  button,
+  a {
+    @apply transition-colors focus-visible:outline-teal-700;
+  }
+  small {
+    @apply text-xs text-slate-500;
+  }
+}
+@layer components {
+  .card {
+    @apply rounded-xl bg-white border border-slate-200 shadow-sm min-w-0;
+  }
+  .row {
+    @apply flex items-center justify-between gap-2;
+  }
+  .stack {
+    @apply grid gap-4 min-w-0;
+  }
+}
+dialog::backdrop {
+  background: #0f172a66;
+  backdrop-filter: blur(3px);
+}
+.dark {
+  color-scheme: dark;
+}
+.dark body {
+  background: #0b1322;
+  color: #f1f5f9;
+}
+.dark :is(.bg-white, .card, dialog) {
+  background-color: #162235;
+  color: #f1f5f9;
+}
+.dark :is(input, select, textarea, .bg-slate-100, .bg-slate-50) {
+  background-color: #0d182a;
+  color: #e2e8f0;
+}
+.dark * {
+  border-color: #314157;
+}
+.dark :is(small, .text-slate-400, .text-slate-500) {
+  color: #abbdd1;
+}
+.dark :is(.text-slate-600, .text-slate-700, .text-slate-900) {
+  color: #e2e8f0;
+}
+.dark
+  :is(
+    .bg-white:hover:not(aside),
+    .hover\:bg-slate-50:hover,
+    .hover\:bg-slate-100:hover
+  ) {
+  background-color: #21324a;
+}
+.dark :is(.bg-teal-50, .bg-emerald-50) {
+  background: #103c39;
+  border-color: #276459;
+}
+.dark :is(.text-teal-700, .text-emerald-600, .text-emerald-700) {
+  color: #5eead4;
+}
+.dark :is(.bg-blue-50, .bg-sky-50) {
+  background: #153450;
+  color: #93d8ff;
+  border-color: #265073;
+}
+.dark :is(.bg-orange-50, .bg-amber-50) {
+  background: #452e1d;
+  color: #fdc381;
+  border-color: #714621;
+}
+.dark :is(.bg-violet-50, .bg-indigo-50) {
+  background: #302952;
+  color: #cac3ff;
+}
+.dark .text-red-700 {
+  color: #fda4af;
+}
+.dark img {
+  background: white;
+  border-radius: 7px;
+}
+.dark button[role="switch"] .bg-white {
+  background: #314157;
+}
