@@ -50,7 +50,7 @@ export async function onRequest({ request, env, params }) {
       new URL("/rest/v1/rpc/luzmi_api", env.SUPABASE_URL),
       {
         method: "POST",
-        redirect: "error",
+        redirect: "manual",
         headers: {
           "Content-Type": "application/json",
           "User-Agent": "LuzmiLAB-Server/1.0",
